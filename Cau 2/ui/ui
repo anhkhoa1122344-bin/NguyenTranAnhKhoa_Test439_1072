@@ -1,0 +1,33 @@
+import tkinter as tk
+
+def encrypt():
+    result_var.set("Encrypt clicked!")
+
+def decrypt():
+    result_var.set("Decrypt clicked!")
+
+root = tk.Tk()
+root.title("Rail Fence Cipher UI")
+root.geometry("400x300")
+
+# Label + input text
+tk.Label(root, text="Input Text").pack()
+txt_input = tk.Entry(root, width=40)
+txt_input.pack()
+
+# Label + rails
+tk.Label(root, text="Rails").pack()
+txt_rails = tk.Entry(root, width=10)
+txt_rails.insert(0, "3")
+txt_rails.pack()
+
+# Buttons
+tk.Button(root, text="Encrypt", command=encrypt).pack(pady=5)
+tk.Button(root, text="Decrypt", command=decrypt).pack(pady=5)
+
+# Result
+tk.Label(root, text="Result").pack()
+result_var = tk.StringVar()
+tk.Entry(root, textvariable=result_var, width=40).pack()
+
+root.mainloop()
